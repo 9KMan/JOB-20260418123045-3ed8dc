@@ -1,0 +1,17 @@
+{
+  "name": "whatsapp-loyalty-crm",
+  "version": "1.0.0",
+  "description": "WhatsApp Loyalty CRM for Car Wash Businesses",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^9.4.3",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  }
+}

@@ -1,0 +1,64 @@
+UPWORK BUILD — WHATSAPP LOYALTY CRM FOR CAR WASH BUSINESSES
+
+Job: WhatsApp-Based Loyalty & CRM System for Car Wash Businesses
+Client: Upwork
+Budget: $10-35/hr (hourly)
+URL: https://www.upwork.com/jobs/~022045438432133749880
+
+REQUIREMENTS:
+- Lightweight MVP for car wash businesses in Saudi Arabia
+- WhatsApp Business API integration (staff interact via phone/WhatsApp)
+- Track customer visits by phone number
+- Loyalty rewards: every 10th wash = free (configurable)
+- Simple dashboard for staff
+- Scalable for multiple locations
+
+TECH STACK: WhatsApp Business API, Node.js, PostgreSQL/SQLite
+
+STEP-BY-STEP EXECUTION:
+
+1. Create GitHub repo:
+   curl -X POST -H "Authorization: token $GITHUB_TOKEN" -d '{"name":"JOB-20260418123045-3ed8dc","description":"WhatsApp Loyalty CRM for Car Wash Businesses","public":true}' https://api.github.com/user/repos
+   Replace $GITHUB_TOKEN with token from ~/.netrc (github.com password)
+
+2. Build complete WhatsApp CRM system:
+   - Backend: Node.js + Express
+   - Database: SQLite (lightweight for MVP) or PostgreSQL
+   - WhatsApp Business API integration
+   - Customer model: phone_number, visit_count, loyalty_tier
+   - Loyalty engine: configurable reward rules (every Nth visit = free)
+   - Admin dashboard: simple web UI for staff to view customer visits
+   - API endpoints: register visit, check loyalty status, record reward
+
+3. Write proposal documents:
+   - PROPOSAL.md → /home/deploy/.hermes/proposals/JOB-20260418123045-3ed8dc-proposal.md
+   - COVER_LETTER.txt → /home/deploy/.hermes/proposals/JOB-20260418123045-3ed8dc-cover-letter.txt
+
+4. PROPOSAL.md must include:
+   - Your approach to building the WhatsApp CRM
+   - Technical architecture
+   - Loyalty rules and how they work
+   - Timeline for MVP delivery
+   - Support terms (30 days included)
+   - Cost estimate
+
+5. COVER_LETTER.txt must include:
+   - Why you're a good fit for this project
+   - WhatsApp integration experience
+   - Mobile-first CRM experience
+   - Availability and timeline
+
+6. Push ALL code to GitHub
+
+7. VERIFY all exist:
+   - GitHub repo: https://github.com/9KMan/JOB-20260418123045-3ed8dc
+   - PROPOSAL.md in /home/deploy/.hermes/proposals/
+   - COVER_LETTER.txt in /home/deploy/.hermes/proposals/
+
+8. ONLY THEN advance to DRAFT:
+   python3 /home/deploy/.hermes/scripts/job-advance JOB-20260418123045-3ed8dc DRAFT build
+
+Check in every 4 hours:
+   python3 /home/deploy/.hermes/scripts/job-checkin JOB-20260418123045-3ed8dc <note>
+
+START NOW — execute all steps above.

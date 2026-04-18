@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Wash Loyalty CRM - Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: #25D366;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+    }
+
+    header p {
+      opacity: 0.9;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      color: #25D366;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background: #128C7E;
+    }
+
+    button.secondary {
+      background: #666;
+    }
+
+    button.secondary:hover {
+      background: #444;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #f9f9f9;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .badge.active {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .badge.pending {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #25D366;
+    }
+
+    .stat-card .label {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    #message {
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    #message.success {
+      background: #e8f5e9;
+      color: #2e7d32;
+      display: block;
+    }
+
+    #message.error {
+      background: #ffebee;
+      color: #c62828;
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚗 Car Wash Loyalty CRM</h1>
+      <p>WhatsApp-based customer loyalty management system</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="value" id="totalCustomers">0</div>
+        <div class="label">Total Customers</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="totalVisits">0</div>
+        <div class="label">Total Visits</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="totalRewards">0</div>
+        <div class="label">Rewards Given</div>
+      </div>
+      <div class="stat-card">
+        <div class="value" id="pendingRewards">0</div>
+        <div class="label">Pending Rewards</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Register Visit</h2>
+        <div id="message"></div>
+        <form id="visitForm">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+966501234567" required>
+          </div>
+          <div class="form-group">
+            <label for="customerName">Customer Name (optional)</label>
+            <input type="text" id="customerName" placeholder="Ahmed">
+          </div>
+          <button type="submit">Record Visit</button>
+          <button type="button" class="secondary" onclick="checkStatus()">Check Status</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Quick Lookup</h2>
+        <div class="form-group">
+          <label for="lookupPhone">Phone Number</label>
+          <input type="tel" id="lookupPhone" placeholder="+966501234567">
+        </div>
+        <button type="button" onclick="lookupCustomer()">Find Customer</button>
+        <button type="button" class="secondary" onclick="clearLookup()">Clear</button>
+        <div id="lookupResult" style="margin-top: 15px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Customers</h2>
+      <table id="customersTable">
+        <thead>
+          <tr>
+            <th>Phone</th>
+            <th>Name</th>
+            <th>Total Visits</th>
+            <th>Rewards</th>
+            <th>Status</th>
+            <th>Next Reward</th>
+          </tr>
+        </thead>
+        <tbody id="customersBody">
+          <tr><td colspan="6" style="text-align:center;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Redeem Reward</h2>
+      <div class="form-group">
+        <label for="redeemPhone">Phone Number</label>
+        <input type="tel" id="redeemPhone" placeholder="+966501234567">
+      </div>
+      <button type="button" onclick="redeemReward()">Redeem Reward</button>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+
+    async function api(endpoint, options = {}) {
+      try {
+        const response = await fetch(API_BASE + endpoint, {
+          headers: { 'Content-Type': 'application/json' },
+          ...options,
+          body: options.body ? JSON.stringify(options.body) : undefined
+        });
+        return response.json();
+      } catch (error) {
+        return { success: false, error: error.message };
+      }
+    }
+
+    function showMessage(message, type = 'success') {
+      const el = document.getElementById('message');
+      el.textContent = message;
+      el.className = type;
+    }
+
+    async function recordVisit(e) {
+      e.preventDefault();
+      const phone = document.getElementById('phone').value;
+      const name = document.getElementById('customerName').value;
+
+      // First register or get customer
+      await api('/customers', {
+        method: 'POST',
+        body: { phone_number: phone, name: name || undefined }
+      });
+
+      // Then record visit
+      const result = await api('/visits', {
+        method: 'POST',
+        body: { phone_number: phone }
+      });
+
+      if (result.success) {
+        showMessage(`Visit recorded! ${result.data.earned_reward ? '🎉 Reward earned!' : `${result.data.stats.visits_until_reward} visits until next reward.`}`);
+        loadCustomers();
+        document.getElementById('visitForm').reset();
+      } else {
+        showMessage(result.error || 'Error recording visit', 'error');
+      }
+    }
+
+    async function checkStatus() {
+      const phone = document.getElementById('phone').value;
+      if (!phone) {
+        showMessage('Please enter a phone number', 'error');
+        return;
+      }
+
+      const result = await api(`/loyalty/${phone}`);
+      if (result.success) {
+        showMessage(`Status: ${result.data.loyalty.total_visits} visits, ${result.data.loyalty.visits_until_reward} until next reward`);
+      } else {
+        showMessage('Customer not found', 'error');
+      }
+    }
+
+    async function lookupCustomer() {
+      const phone = document.getElementById('lookupPhone').value;
+      if (!phone) {
+        document.getElementById('lookupResult').innerHTML = '';
+        return;
+      }
+
+      const result = await api(`/loyalty/${phone}`);
+      if (result.success) {
+        const { customer, loyalty } = result.data;
+        document.getElementById('lookupResult').innerHTML = `
+          <strong>${customer.phone_number}</strong>${customer.name ? ` (${customer.name})` : ''}<br>
+          Total Visits: ${loyalty.total_visits}<br>
+          Current Tier: ${loyalty.current_tier}<br>
+          Unclaimed Rewards: ${loyalty.unclaimed_rewards}<br>
+          Visits Until Next Reward: ${loyalty.visits_until_reward}
+        `;
+      } else {
+        document.getElementById('lookupResult').innerHTML = '<span style="color:#c62828">Customer not found</span>';
+      }
+    }
+
+    function clearLookup() {
+      document.getElementById('lookupPhone').value = '';
+      document.getElementById('lookupResult').innerHTML = '';
+    }
+
+    async function redeemReward() {
+      const phone = document.getElementById('redeemPhone').value;
+      if (!phone) {
+        alert('Please enter a phone number');
+        return;
+      }
+
+      const result = await api('/loyalty/redeem', {
+        method: 'POST',
+        body: { phone_number: phone }
+      });
+
+      if (result.success) {
+        alert('Reward redeemed successfully!');
+        loadCustomers();
+      } else {
+        alert(result.error || 'Error redeeming reward');
+      }
+    }
+
+    async function loadCustomers() {
+      const result = await api('/customers');
+      const tbody = document.getElementById('customersBody');
+
+      if (result.success && result.data.length > 0) {
+        let totalVisits = 0;
+        let totalRewards = 0;
+
+        tbody.innerHTML = result.data.map(c => {
+          totalVisits += c.total_visits || 0;
+          totalRewards += c.reward_visits || 0;
+          const visitsUntilReward = 10 - ((c.total_visits || 0) % 10);
+          const status = visitsUntilReward <= 1 ? 'badge active' : 'badge pending';
+
+          return `
+            <tr>
+              <td>${c.phone_number}</td>
+              <td>${c.name || '-'}</td>
+              <td>${c.total_visits || 0}</td>
+              <td>${c.reward_visits || 0}</td>
+              <td><span class="${status}">${visitsUntilReward <= 1 ? 'Reward Ready' : 'Active'}</span></td>
+              <td>${visitsUntilReward} visits</td>
+            </tr>
+          `;
+        }).join('');
+
+        // Update stats
+        document.getElementById('totalCustomers').textContent = result.data.length;
+        document.getElementById('totalVisits').textContent = totalVisits;
+        document.getElementById('totalRewards').textContent = totalRewards;
+        document.getElementById('pendingRewards').textContent = result.data.filter(c => {
+          const visitsUntilReward = 10 - ((c.total_visits || 0) % 10);
+          return visitsUntilReward <= 1;
+        }).length;
+      } else {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No customers yet</td></tr>';
+      }
+    }
+
+    document.getElementById('visitForm').addEventListener('submit', recordVisit);
+    loadCustomers();
+  </script>
+</body>
+</html>
